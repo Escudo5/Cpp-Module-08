@@ -6,7 +6,7 @@
 /*   By: smarquez <smarquez@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/27 16:44:57 by smarquez          #+#    #+#             */
-/*   Updated: 2025/10/27 17:26:35 by smarquez         ###   ########.fr       */
+/*   Updated: 2025/10/28 13:44:35 by smarquez         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,7 @@
 #include <vector>
 #include <iostream>
 #include <exception>
+#include <algorithm>
 
 class Span
 {
@@ -32,25 +33,22 @@ class Span
         void addNumber(int number);
         int shortestSpan()const;
         int longestSpan()const;
-        class Exception1 : public std::exception
+        class limitMax : public std::exception
         {
             public:
                 const char *what() const  throw()
                 {
-                    return ("Error por definir todavia\n");
+                    return ("Max numbers reached\n");
                 }
         };
-        class Exception2 : public std::exception
+        class fatalError : public std::exception
         {
             public:
                 const char *what() const throw()
                 {
-                    return ("Error de otro tipo por definir\n");
+                    return ("Something went wrong, it could have broken the computer, but thankfully it didn`t\n");
                 }
         };
-    
-
-
     
 };
 
